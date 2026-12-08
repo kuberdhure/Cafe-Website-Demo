@@ -64,6 +64,7 @@ export default function OrderMenu() {
   useEffect(() => {
     if (!hasLoadedCart) return;
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ quantities, fulfilment }));
+    window.dispatchEvent(new Event("96-east-cart-updated"));
   }, [fulfilment, hasLoadedCart, quantities]);
 
   const visibleItems = activeCategory === "All" ? items : items.filter((item) => item.category === activeCategory);
@@ -180,7 +181,7 @@ export default function OrderMenu() {
           </section>
 
           <aside className="min-w-0 lg:sticky lg:top-6 lg:h-fit">
-            <div className="rounded-2xl bg-primary p-4 text-background shadow-[0_16px_35px_rgba(99,7,29,0.2)] min-[360px]:p-6">
+            <div id="cart" className="rounded-2xl bg-primary p-4 text-background shadow-[0_16px_35px_rgba(99,7,29,0.2)] min-[360px]:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-heading text-3xl"><ShoppingBag size={23} /> Your order</h2>
                 <span className="rounded-full bg-background/15 px-3 py-1 font-body text-xs">{cartItems.reduce((count, item) => count + quantities[item.id], 0)} items</span>

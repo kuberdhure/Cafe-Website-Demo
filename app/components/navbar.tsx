@@ -1,12 +1,42 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Menu", href: "#menu" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Menu", href: "/#menu" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const [cartCount, setCartCount] = useState(0);
+  const isOrderPage = pathname === "/order";
+
+  useEffect(() => {
+    const updateCartCount = () => {
+      try {
+        const savedCart = window.localStorage.getItem("96-east-cart");
+        const parsedCart = savedCart ? (JSON.parse(savedCart) as { quantities?: Record<string, number> }) : null;
+        setCartCount(Object.values(parsedCart?.quantities ?? {}).reduce((total, quantity) => total + quantity, 0));
+      } catch {
+        setCartCount(0);
+      }
+    };
+
+    updateCartCount();
+    window.addEventListener("storage", updateCartCount);
+    window.addEventListener("96-east-cart-updated", updateCartCount);
+    return () => {
+      window.removeEventListener("storage", updateCartCount);
+      window.removeEventListener("96-east-cart-updated", updateCartCount);
+    };
+  }, []);
+
   return (
     <header className="w-full bg-background text-primary">
       <nav
@@ -36,12 +66,25 @@ export default function Navbar() {
           ))}
         </div>
 
-        <Link
-          href="/order"
-          className="bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85"
-        >
-          Order Now
-        </Link>
+        {isOrderPage ? (
+          <a
+            href="#cart"
+            aria-label={`View cart, ${cartCount} items`}
+            className="relative flex size-11 items-center justify-center bg-primary text-background transition-opacity hover:opacity-85"
+          >
+            <ShoppingBag size={20} strokeWidth={1.8} />
+            <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-secondary font-body text-[10px] font-semibold text-background">
+              {cartCount}
+            </span>
+          </a>
+        ) : (
+          <Link
+            href="/order"
+            className="bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85"
+          >
+            Order Now
+          </Link>
+        )}
       </nav>
     </header>
   );
