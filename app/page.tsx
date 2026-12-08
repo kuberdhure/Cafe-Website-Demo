@@ -5,7 +5,7 @@ import Footer from "@/app/components/sections/footer";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex w-full min-w-0 flex-1 flex-col">
       <Hero />
       <Menu />
       <Testimonials />
