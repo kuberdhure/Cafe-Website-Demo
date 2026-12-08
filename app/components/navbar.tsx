@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import Link from "next/link";
 const navItems = [
   { label: "Home", href: "#home" },
   { label: "Menu", href: "#menu" },
@@ -13,7 +13,7 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="mx-auto flex h-20 w-full items-center justify-between px-5 sm:px-8 lg:px-12"
       >
-        <a href="#home" className="shrink-0">
+        <Link href="/" className="shrink-0">
           <Image
             src="/images/96_logo-rectangle.png"
             alt="Cafe 96"
@@ -22,26 +22,26 @@ export default function Navbar() {
             className="h-[2.5rem] w-auto object-contain"
             priority
           />
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               className="text-sm font-medium uppercase tracking-[0.16em] transition-opacity hover:opacity-65"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a
-          href="#order"
+        <Link
+          href="/order"
           className="bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85"
         >
           Order Now
-        </a>
+        </Link>
       </nav>
     </header>
   );

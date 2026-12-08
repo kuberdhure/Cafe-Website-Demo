@@ -159,7 +159,7 @@ export default function OrderMenu() {
                           <h3 className="break-words font-heading text-xl leading-none sm:text-2xl">{item.name}</h3>
                           <p className="mt-2 min-h-10 break-words font-body text-sm leading-5 text-primary/70">{item.description}</p>
                         </div>
-                        <span className="shrink-0 self-start font-body text-xs font-semibold sm:self-auto sm:text-sm">{formatPrice(item.price)}</span>
+                        <span className="my-2 shrink-0 self-end font-body text-lg font-semibold sm:self-auto sm:text-sm">{formatPrice(item.price)}</span>
                       </div>
                       {quantity === 0 ? (
                         <button type="button" onClick={() => changeQuantity(item.id, 1)} className="mt-auto flex w-full min-w-0 items-center justify-center gap-1.5 bg-primary px-3 py-3 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-background transition-colors hover:bg-secondary sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.14em]">
